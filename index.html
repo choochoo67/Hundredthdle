@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hundredthdle</title>
+<meta name="description" content="A daily number-guessing game. Everyone gets the same hidden number from 0.00 to 100.00 each day; you have five guesses with higher or lower hints, then lock in a final guess and get a tier based on how close you were. A tape-measure style number line shows what you have eliminated. Has light and dark modes and a separate tier list page. Called hundredthdle. Similar to Wordle-style daily puzzles and higher-or-lower games.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f1f3f8;--field:#fff;--ink:#0f1830;--mute:#5b647b;--line:#d5dae6;--tape:#f5c518;--cut:#c3cad9;--cut2:#e2e6ef;--hi:#1f5de0;--lo:#cc2f27;--navy:#0f1830;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1020;--field:#131a31;--ink:#eaeef9;--mute:#98a2bd;--line:#232c47;--tape:#ffd23f;--cut:#303a5a;--cut2:#1f2845;--hi:#82a8ff;--lo:#ff8a84}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--field:#131a31;--ink:#eaeef9;--mute:#98a2bd;--line:#232c47;--tape:#ffd23f;--cut:#303a5a;--cut2:#1f2845;--hi:#82a8ff;--lo:#ff8a84}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ink)}
+button,input{font:inherit;color:inherit}
+header{max-width:640px;margin:0 auto;padding:16px 20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px}
+nav a,.tg{padding:8px 12px;min-height:40px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mute);text-decoration:none;cursor:pointer;font-size:.95rem}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.tg{border-color:var(--line);color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+.date{display:flex;justify-content:space-between;gap:12px;margin:0;color:var(--mute);font-size:.9rem}
+h1{font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:6px 0 10px}
+.sub{color:var(--mute);margin:0;max-width:52ch}
+.mwrap{position:relative;margin:40px 0 4px}
+.meter{position:relative;height:30px;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--navy) 0 1.5px,transparent 1.5px 5%) left bottom/100% 45% no-repeat,var(--tape)}
+.cut{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--cut) 0 4px,var(--cut2) 4px 8px)}
+.ticks{position:absolute;inset:0;pointer-events:none}
+.tick{position:absolute;top:-24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.tick b{background:var(--ink);color:var(--bg);min-width:18px;line-height:18px;text-align:center;border-radius:5px;padding:0 4px;font-size:.75rem}
+.tick i{width:2px;height:36px;background:var(--ink);box-shadow:0 0 0 1px var(--bg)}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:.8rem;font-variant-numeric:tabular-nums}
+.rng{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.rng dt{color:var(--mute)}.rng dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;margin-top:26px}
+input{flex:1;min-width:0;font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--field)}
+.go{padding:0 22px;min-height:56px;border:0;border-radius:10px;background:var(--tape);color:var(--navy);font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hint{color:var(--mute);margin:10px 0 0;font-size:.95rem}
+.err{color:var(--lo);font-weight:600;margin:6px 0 0;min-height:1.5em}
+#log{list-style:none;padding:0;margin:14px 0 0}
+#log li{display:grid;grid-template-columns:6.5rem 1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#log b{font-size:1.15rem}
+.hi{color:var(--hi);font-weight:600}.lo{color:var(--lo);font-weight:600}.mute{color:var(--mute)}
+.res{margin-top:28px;padding:24px;border-radius:16px;background:var(--tape);color:var(--navy)}
+.res p{margin:0}
+.big{font-size:clamp(3.4rem,18vw,5.5rem);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:2px 0 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;border-top:1.5px solid rgba(15,24,48,.35)}
+.stats span{display:block;font-size:.88rem;opacity:.8}.stats b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.tier{font-size:clamp(1.6rem,6.5vw,2.1rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:20px 0 14px}
+.res a{color:var(--navy);font-weight:600}
+.tiers{list-style:none;padding:0;margin:22px 0 0}
+.tiers li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 10px;border-bottom:1px solid var(--line)}
+.tiers li.me{background:var(--tape);color:var(--navy);border-radius:10px;border-bottom-color:transparent}
+.tiers b{font-weight:700}.tiers small{font-size:.9rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.tiers li.me small{color:var(--navy)}
+h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:36px 0 2px}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#play">hundredthdle</a>
+<nav aria-label="Pages"><a id="n-play" href="#play">Play</a><a id="n-tiers" href="#tiers">Tier list</a></nav>
+<button class="tg" id="tg" type="button"></button>
+</header>
+<main>
+<section id="v-play">
+<p class="date"><span id="dateLbl"></span><span id="status"></span></p>
+<h1>Guess today’s number</h1>
+<p class="sub">It’s somewhere from 0.00 to 100.00, and it’s the same for everyone today. Five guesses get a higher or lower hint, then you lock in one final guess.</p>
+<div class="mwrap" id="mw" role="img"><div class="meter" id="meter"></div><div class="ticks" id="ticks"></div></div>
+<div class="scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<dl class="rng"><dt>Eliminated</dt><dd id="elim"></dd><dt>Still possible</dt><dd id="poss"></dd></dl>
+<div id="entry">
+<div class="row"><input id="in" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="6" aria-label="Your guess"><button class="go" id="go" type="button">Guess</button></div>
+<p class="hint" id="hint"></p>
+<p class="err" id="msg" role="status"></p>
+</div>
+<ol id="log"></ol>
+<div class="res" id="result" hidden></div>
+</section>
+<section id="v-tiers" hidden>
+<h1>Tier list</h1>
+<p class="sub">Your gap is how far your final guess lands from the number, and it sets your tier. You only ever get one. Exact tiers beat the broader gap tiers, so they come first. Each group runs from best to worst.</p>
+<h2>Exact tiers</h2>
+<p class="sub">Land exactly this far from the number.</p>
+<ol class="tiers" id="tx"></ol>
+<h2>Gap tiers</h2>
+<p class="sub">Your gap falls inside this distance. The tightest one that fits is your tier.</p>
+<ol class="tiers" id="tw"></ol>
+</section>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),fmt=c=>Math.floor(c/100)+"."+pad(c%100);
+// [cents, x = exactly that far off | w = within that distance, label]
+const T=[[0,"x","Perfect 🥹"],[1,"w","... 💀"],[5,"w","Ahh almost 😭"],[7,"x","CR7 ⚽"],[10,"w","Green 🏀✅"],[21,"x","I like this number 🙂"],[42,"x","Meaning of life 🌌"],[50,"w","Muy bien 🪇"],[67,"x","Aura 6️⃣7️⃣"],[69,"x","You dirty dog 😎"],[87,"x","Swiftie larper 🏈"],[100,"w","Well i’ll be 👵"],[300,"w","As mid as unseasoned grilled chicken 🥱"],[420,"x","Snoop dog 🌿"],[500,"w","Tisk Tisk Tisk 🙂‍↔️"],[1000,"w","Sum hot ahh 😬"],[1217,"x","You’re not Clav lil bro… 🙄"],[8008,"x","Kinda kinky 🤨"],[10000,"w","Son 🥀"]];
+const tierIdx=d=>{const i=T.findIndex(t=>t[1]==="x"&&t[0]===d);return i>=0?i:T.findIndex(t=>t[1]==="w"&&d<=t[0])};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function xmur3(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
+function mulberry32(a){return()=>{let t=a+=1831565813;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const dayKey=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const dailyNumber=k=>Math.floor(mulberry32(xmur3("daily-number-v1|"+k)())()*10001);
+let KEY,N,S;
+
+function init(){
+  KEY=dayKey();N=dailyNumber(KEY);
+  let s=null;try{s=JSON.parse(ls.get("dn:state"))}catch(e){}
+  S=s&&s.d===KEY&&Array.isArray(s.g)?s:{d:KEY,g:[],f:null};
+  render();route();
+}
+const save=()=>ls.set("dn:state",JSON.stringify(S));
+function bounds(){let lo=0,hi=10000;for(const[g,r]of S.g){if(r==="h")lo=Math.max(lo,g+1);else if(r==="l")hi=Math.min(hi,g-1);else lo=hi=g}return[lo,hi]}
+const cut=(l,w)=>{const e=document.createElement("div");e.className="cut";e.style.left=l+"%";e.style.width=w+"%";return e};
+
+function render(){
+  const[lo,hi]=bounds(),n=S.g.length,done=S.f!==null,fin=!done&&n>=5;
+  $("dateLbl").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  $("status").textContent=done?"Finished for today":fin?"Final guess":"Guess "+(n+1)+" of 5";
+  const m=$("meter");m.textContent="";
+  if(lo>0)m.append(cut(0,lo/100));
+  if(hi<10000)m.append(cut(hi/100,100-hi/100));
+  $("ticks").innerHTML=S.g.map((x,i)=>`<span class="tick" style="left:${x[0]/100}%"><b>${i+1}</b><i></i></span>`).join("");
+  const el=[];if(lo>0)el.push("0.00–"+fmt(lo-1));if(hi<10000)el.push(fmt(hi+1)+"–100.00");
+  const poss=lo===hi?fmt(lo):fmt(lo)+"–"+fmt(hi);
+  $("elim").textContent=el.length?el.join(" and "):"Nothing yet";
+  $("poss").textContent=poss;
+  $("mw").setAttribute("aria-label","Number line from 0 to 100. Still possible: "+poss);
+  $("log").innerHTML=S.g.map((x,i)=>`<li><span class="mute">Guess ${i+1}</span><b>${fmt(x[0])}</b><span class="${x[1]==="h"?"hi":x[1]==="l"?"lo":""}">${x[1]==="h"?"↑ Higher":x[1]==="l"?"↓ Lower":"Exact!"}</span></li>`).join("");
+  $("entry").hidden=done;
+  $("go").textContent=fin?"Lock in final guess":"Guess";
+  $("hint").textContent=fin?"That’s five. Lock in a final guess: any number works, even an eliminated one. Closer is better.":"Pick a number from 0.00 to 100.00. Eliminated numbers can’t be guessed until your final guess.";
+  const R=$("result");
+  if(done){
+    const d=Math.abs(S.f-N),ex=S.g.findIndex(x=>x[1]==="x");
+    R.hidden=false;
+    R.innerHTML=`<p>Today’s number</p><div class="big">${fmt(N)}</div>${ex>=0?`<p style="margin-bottom:12px">Exact hit on guess ${ex+1}.</p>`:""}<div class="stats"><div><span>Your final guess</span><b>${fmt(S.f)}</b></div><div><span>Off by</span><b>${fmt(d)}</b></div></div><div class="tier">${T[tierIdx(d)][2]}</div><p>Next number in <b id="cd"></b>. <a href="#tiers">See the tier list</a></p>`;
+  }else R.hidden=true;
+  tick();
+}
+
+function parse(v){v=v.trim().replace(",",".");if(!/^\d{1,3}(\.\d{1,2})?$/.test(v))return null;const p=v.split("."),c=Number(p[0])*100+Number((p[1]||"").padEnd(2,"0"));return c<=10000?c:null}
+
+function submit(){
+  if(S.f!==null)return;
+  const c=parse($("in").value),msg=$("msg");
+  if(c===null){msg.textContent="Enter a number from 0.00 to 100.00 with at most two decimals.";return}
+  if(S.g.length>=5)S.f=c;
+  else{
+    const[lo,hi]=bounds();
+    if(c<lo||c>hi){msg.textContent=fmt(c)+" is already eliminated. Pick a number inside the still-possible range.";return}
+    if(c===N){S.g.push([c,"x"]);S.f=c}else S.g.push([c,c<N?"h":"l"]);
+  }
+  msg.textContent="";$("in").value="";save();render();
+  if(S.f===null)$("in").focus();
+}
+
+function tiers(){
+  const me=S.f!==null?tierIdx(Math.abs(S.f-N)):-1;
+  const row=i=>{const t=T[i];return `<li class="${i===me?"me":""}"><b>${t[2]}</b><small>${i===me?"Your tier today. ":""}${t[1]==="w"?"Within "+fmt(t[0]):t[0]?"Exactly "+fmt(t[0])+" off":"Exact number"}</small></li>`},part=k=>T.map((t,i)=>i).filter(i=>T[i][1]===k).map(row).join("");$("tx").innerHTML=part("x");$("tw").innerHTML=part("w");
+}
+
+function route(){
+  const t=location.hash==="#tiers",on=(id,v)=>{const e=$(id);v?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")};
+  $("v-play").hidden=t;$("v-tiers").hidden=!t;on("n-play",!t);on("n-tiers",t);
+  if(t)tiers();
+  window.scrollTo(0,0);
+}
+
+function tick(){
+  if(dayKey()!==KEY){init();return}
+  const c=$("cd");if(!c)return;
+  const n=new Date(),s=Math.max(0,Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000));
+  c.textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60);
+}
+
+const root=document.documentElement,eff=()=>root.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const saved=ls.get("dn:theme");if(saved==="light"||saved==="dark")root.dataset.theme=saved;
+const themeBtn=()=>{$("tg").textContent=eff()==="dark"?"Light mode":"Dark mode"};
+$("tg").onclick=()=>{const t=eff()==="dark"?"light":"dark";root.dataset.theme=t;ls.set("dn:theme",t);themeBtn()};
+$("go").onclick=submit;
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});
+addEventListener("hashchange",route);
+setInterval(tick,1000);
+themeBtn();init();
+})();
+</script>
+</body>
+</html>
