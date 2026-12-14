@@ -62,6 +62,37 @@ input{flex:1;min-width:0;font-size:1.9rem;font-weight:700;font-variant-numeric:t
 .tiers b{font-weight:700}.tiers small{font-size:.9rem;color:var(--mute);font-variant-numeric:tabular-nums}
 .tiers li.me small{color:var(--navy)}
 h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:36px 0 2px}
+nav a,.tg{min-height:44px}
+#log li.slot{color:var(--mute)}#log li.slot b{font-weight:500}
+@media (max-width:560px){
+header{padding:12px 16px 0}
+.tg{order:2}
+nav{order:3;flex:1 0 100%;margin-top:4px}
+nav a{flex:1;text-align:center}
+main{padding:20px 16px 48px}
+.row{flex-direction:column}
+.row input{flex:none;width:100%}
+.go{width:100%}
+.res{padding:20px}
+.tiers li{padding:11px 4px}
+}
+@media (min-width:640px){header,main{max-width:720px}}
+@media (min-width:900px){
+header,main{max-width:1120px}
+header{padding:22px 40px 0}
+main{padding:44px 40px 80px}
+.brand{font-size:1.45rem}
+h1{font-size:clamp(2.6rem,3.6vw,3.5rem)}
+.sub{font-size:1.05rem}
+#v-play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.pl{padding-right:56px;min-width:0}
+.pr{padding:12px 0 0 56px;border-left:1px solid var(--line);min-width:0}
+.meter{height:36px;border-radius:10px}
+.tick i{height:42px}
+.big{font-size:4.6rem}
+.tier{font-size:1.75rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+}
 </style>
 </head>
 <body>
@@ -71,30 +102,30 @@ h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin
 <button class="tg" id="tg" type="button"></button>
 </header>
 <main>
-<section id="v-play">
+<section id="v-play"><div class="pl">
 <p class="date"><span id="dateLbl"></span><span id="status"></span></p>
 <h1>Guess today’s number</h1>
 <p class="sub">It’s somewhere from 0.00 to 100.00, and it’s the same for everyone today. Five guesses get a higher or lower hint, then you lock in one final guess.</p>
 <div class="mwrap" id="mw" role="img"><div class="meter" id="meter"></div><div class="ticks" id="ticks"></div></div>
 <div class="scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-<dl class="rng"><dt>Eliminated</dt><dd id="elim"></dd><dt>Still possible</dt><dd id="poss"></dd></dl>
+<dl class="rng"><dt>Eliminated</dt><dd id="elim"></dd><dt>Still possible</dt><dd id="poss"></dd></dl></div><div class="pr">
 <div id="entry">
 <div class="row"><input id="in" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="6" aria-label="Your guess"><button class="go" id="go" type="button">Guess</button></div>
 <p class="hint" id="hint"></p>
 <p class="err" id="msg" role="status"></p>
 </div>
 <ol id="log"></ol>
-<div class="res" id="result" hidden></div>
+<div class="res" id="result" hidden></div></div>
 </section>
 <section id="v-tiers" hidden>
 <h1>Tier list</h1>
 <p class="sub">Your gap is how far your final guess lands from the number, and it sets your tier. You only ever get one. Exact tiers beat the broader gap tiers, so they come first. Each group runs from best to worst.</p>
-<h2>Exact tiers</h2>
+<div class="cols"><div><h2>Exact tiers</h2>
 <p class="sub">Land exactly this far from the number.</p>
 <ol class="tiers" id="tx"></ol>
-<h2>Gap tiers</h2>
+</div><div><h2>Gap tiers</h2>
 <p class="sub">Your gap falls inside this distance. The tightest one that fits is your tier.</p>
-<ol class="tiers" id="tw"></ol>
+<ol class="tiers" id="tw"></ol></div></div>
 </section>
 </main>
 <script>
@@ -133,7 +164,7 @@ function render(){
   $("elim").textContent=el.length?el.join(" and "):"Nothing yet";
   $("poss").textContent=poss;
   $("mw").setAttribute("aria-label","Number line from 0 to 100. Still possible: "+poss);
-  $("log").innerHTML=S.g.map((x,i)=>`<li><span class="mute">Guess ${i+1}</span><b>${fmt(x[0])}</b><span class="${x[1]==="h"?"hi":x[1]==="l"?"lo":""}">${x[1]==="h"?"↑ Higher":x[1]==="l"?"↓ Lower":"Exact!"}</span></li>`).join("");
+  $("log").innerHTML=S.g.map((x,i)=>`<li><span class="mute">Guess ${i+1}</span><b>${fmt(x[0])}</b><span class="${x[1]==="h"?"hi":x[1]==="l"?"lo":""}">${x[1]==="h"?"↑ Higher":x[1]==="l"?"↓ Lower":"Exact!"}</span></li>`).join("")+(done?"":Array.from({length:Math.max(0,5-n)},(_,k)=>`<li class="slot"><span>Guess ${n+k+1}</span><b>–</b><span></span></li>`).join(""));
   $("entry").hidden=done;
   $("go").textContent=fin?"Lock in final guess":"Guess";
   $("hint").textContent=fin?"That’s five. Lock in a final guess: any number works, even an eliminated one. Closer is better.":"Pick a number from 0.00 to 100.00. Eliminated numbers can’t be guessed until your final guess.";
