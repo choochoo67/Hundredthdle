@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>hundredthdle</title>
-<meta name="description" content="A daily number-guessing game called hundredthdle. Everyone gets the same hidden number from 0.00 to 100.00 each day; you have five guesses with higher or lower hints, then lock in a final guess and get a tier based on how close you were. A tape-measure style number line shows what you have eliminated. Has an infinite practice mode, a saved count of each tier you have earned, light and dark modes, and a separate tier list page. A perfect guess sets off confetti and unlocks an optional color theme. Similar to Wordle-style daily puzzles and higher-or-lower games.">
+<meta name="description" content="A daily number-guessing game called hundredthdle. Everyone gets the same hidden number from 0.00 to 100.00 each day; you have five guesses with higher or lower hints, then lock in a final guess and get a tier based on how close you were. A tape-measure style number line shows what you have eliminated. Has an infinite practice mode with its own tier list, saved tier counts, a theme menu with light, dark and unlockable color themes, confetti for perfect guesses, and a separate tier list page. Similar to Wordle-style daily puzzles and higher-or-lower games.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,24 +107,46 @@ h1{font-size:clamp(2.6rem,3.6vw,3.5rem)}
 .tiers li.me .cnt{color:var(--navy)}
 #tsum{margin-top:10px;color:var(--ink);font-weight:600}
 .tools{display:flex;gap:6px;align-items:center}
-.tg[aria-pressed=true]{background:var(--tape);color:var(--navy);border-color:transparent}
+
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-:root[data-skin="perfect"]{--bg:#f4efff;--field:#fff;--ink:#1d1040;--mute:#6a5a8c;--line:#dccff3;--tape:#b57cff;--cut:#cfc0ec;--cut2:#e9e0f8;--hi:#2c5be0;--lo:#cf2d57;--navy:#1d1040}
-@media (prefers-color-scheme:dark){:root[data-skin="perfect"]:not([data-theme="light"]){--bg:#110a22;--field:#1a1033;--ink:#f0e9ff;--mute:#ab9bd2;--line:#2d2150;--tape:#c490ff;--cut:#3b2d66;--cut2:#271c47;--hi:#9db8ff;--lo:#ff8fa5;--navy:#1d1040}}
-:root[data-skin="perfect"][data-theme="dark"]{--bg:#110a22;--field:#1a1033;--ink:#f0e9ff;--mute:#ab9bd2;--line:#2d2150;--tape:#c490ff;--cut:#3b2d66;--cut2:#271c47;--hi:#9db8ff;--lo:#ff8fa5;--navy:#1d1040}
+
+
+
 @media (max-width:560px){.tools{order:2}.tg{padding:8px 10px;font-size:.9rem}}
 #cfmsg{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);z-index:60;max-width:min(90vw,540px);padding:18px 28px;border-radius:16px;background:var(--tape);color:var(--navy);text-align:center;box-shadow:0 12px 44px rgba(0,0,0,.35);pointer-events:none;animation:pop .35s ease-out;transition:opacity .35s}
 #cfmsg.out{opacity:0}
 #cfmsg b{display:block;font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;font-weight:800;letter-spacing:-.03em}
 #cfmsg span{display:block;margin-top:6px;font-size:clamp(1rem,3.8vw,1.3rem);font-weight:600}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600}
+.tabs a[aria-current=page]{background:var(--tape);color:var(--navy);border-color:transparent}
+select{font:inherit;font-size:.95rem;min-height:44px;max-width:58vw;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);cursor:pointer}
+:root[data-theme="perfect"]{color-scheme:dark;--bg:#110a22;--field:#1a1033;--ink:#f0e9ff;--mute:#ab9bd2;--line:#2d2150;--tape:#c490ff;--cut:#3b2d66;--cut2:#271c47;--hi:#9db8ff;--lo:#ff8fa5;--navy:#1d1040}
+:root[data-theme="cr7"]{color-scheme:dark;--bg:#0a2416;--field:#0f3321;--ink:#f1fff5;--mute:#97c9a8;--line:#1d5236;--tape:#d62839;--cut:#1f5a38;--cut2:#143d27;--hi:#69e08f;--lo:#ff8a8a;--navy:#fff}
+:root[data-theme="feds"]{color-scheme:dark;--bg:#0a1a52;--field:#0c1b52;--ink:#f3f6ff;--mute:#a9b8e6;--line:#24357a;--tape:#ff3b4f;--cut:#2b3f8f;--cut2:#1b2a66;--hi:#7fb0ff;--lo:#ff7d8a;--navy:#060a1f}
+:root[data-theme="feds"] body{background:linear-gradient(115deg,#06194a,#0a2a8a 42%,#7a0c1b 58%,#3a0610) fixed}
+:root[data-theme="kinky"]{color-scheme:light;--bg:#ffe9f3;--field:#fff7fb;--ink:#4a0a2c;--mute:#9a4a72;--line:#f5c2da;--tape:#ff5fa2;--cut:#f2a9c8;--cut2:#fbd3e4;--hi:#a8125a;--lo:#d6336c;--navy:#3d0620}
+:root[data-theme="puffer"]{color-scheme:dark;--bg:#0a1f12;--field:#102b1a;--ink:#e8fff0;--mute:#93c7a5;--line:#1c4a2d;--tape:#4ade80;--cut:#245c3a;--cut2:#163b25;--hi:#86efac;--lo:#d9f99d;--navy:#052e16}
+:root[data-theme="life"]{color-scheme:dark;--bg:#070716;--field:#10102b;--ink:#eceaff;--mute:#a7a3d9;--line:#2b2860;--tape:#8f7bff;--cut:#34307a;--cut2:#1f1c52;--hi:#7ee0ff;--lo:#ff8fd1;--navy:#0a0724}
+:root[data-theme="life"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='40' r='1.2' fill-opacity='.9'/%3E%3Ccircle cx='90' cy='120' r='.8' fill-opacity='.7'/%3E%3Ccircle cx='150' cy='30' r='1' fill-opacity='.9'/%3E%3Ccircle cx='230' cy='80' r='1.4' fill-opacity='.8'/%3E%3Ccircle cx='270' cy='200' r='.9' fill-opacity='.7'/%3E%3Ccircle cx='60' cy='230' r='1.1' fill-opacity='.9'/%3E%3Ccircle cx='180' cy='260' r='.8' fill-opacity='.6'/%3E%3Ccircle cx='120' cy='190' r='1.3' fill-opacity='.8'/%3E%3Ccircle cx='300' cy='20' r='.8' fill-opacity='.6'/%3E%3Ccircle cx='40' cy='140' r='.7' fill-opacity='.6'/%3E%3Ccircle cx='210' cy='170' r='.7' fill-opacity='.7'/%3E%3Ccircle cx='280' cy='290' r='1' fill-opacity='.8'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse 60% 45% at 15% 10%,rgba(139,92,246,.45),transparent 70%),radial-gradient(ellipse 55% 50% at 90% 85%,rgba(34,211,238,.28),transparent 70%),radial-gradient(ellipse 70% 60% at 60% 40%,rgba(236,72,153,.16),transparent 70%),#070716;background-attachment:fixed}
+:root[data-theme="clav"]{color-scheme:dark;--bg:#121212;--field:#1c1c1c;--ink:#f5f5f5;--mute:#a3a3a3;--line:#2e2e2e;--tape:#d4d4d8;--cut:#3a3a3a;--cut2:#262626;--hi:#9bd1ff;--lo:#ffb199;--navy:#0a0a0a}
+:root[data-theme="clav"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cg font-size='32' fill-opacity='.18'%3E%3Ctext x='8' y='40'%3E%F0%9F%97%BF%3C/text%3E%3Ctext x='58' y='92'%3E%F0%9F%97%BF%3C/text%3E%3C/g%3E%3C/svg%3E") #121212}
+:root[data-theme="swiftie"]{color-scheme:dark;--bg:#2b060b;--field:#3a0a11;--ink:#fff0f1;--mute:#e0a3a8;--line:#5a1019;--tape:#ff5a5f;--cut:#7a1b25;--cut2:#4a0d14;--hi:#ffb4b8;--lo:#ff7a85;--navy:#2b060b}
+:root[data-theme="dog"]{color-scheme:dark;--bg:#14101e;--field:#1d1730;--ink:#fbf7ff;--mute:#b5a9d1;--line:#31284a;--tape:#ffe66d;--cut:#3b3158;--cut2:#251e3a;--hi:#7fd4ff;--lo:#ff8fb1;--navy:#1a1033;--rainbow:linear-gradient(90deg,#ff8fa3,#ffb36b,#ffe66d,#8be28b,#6ed3ff,#a39bff,#e58bff)}
+:root[data-theme="dog"] :is(.go,.res,#cfmsg,.tiers li.me,.tabs a[aria-current=page]){background:var(--rainbow)}
+:root[data-theme="dog"] .meter{background:repeating-linear-gradient(90deg,var(--navy) 0 1.5px,transparent 1.5px 5%) left bottom/100% 45% no-repeat,var(--rainbow)}
+:root[data-theme="dog"] h1{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+:root[data-theme="aura"]{color-scheme:dark;--bg:#0a0d14;--field:#121826;--ink:#eaf6ff;--mute:#97b3c9;--line:#1f2c3f;--tape:#52e0ff;--cut:#25405a;--cut2:#162638;--hi:#7de8ff;--lo:#ffb86b;--navy:#031722}
+:root[data-theme="aura"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg font-family='Arial,sans-serif' font-weight='800' fill='%23ffffff' fill-opacity='.06'%3E%3Ctext x='8' y='60' font-size='48'%3E67%3C/text%3E%3Ctext x='78' y='124' font-size='40'%3E67%3C/text%3E%3C/g%3E%3C/svg%3E") #0a0d14}
+:root[data-theme="like"]{color-scheme:light;--bg:#e4f0ff;--field:#f6faff;--ink:#0b2a5e;--mute:#4a6a9c;--line:#bcd5f3;--tape:#4b9bff;--cut:#a9c8ee;--cut2:#d3e4f8;--hi:#1747b8;--lo:#0b6a8f;--navy:#04142e}
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="#play">hundredthdle</a>
 <nav aria-label="Pages"><a id="n-play" href="#play">Daily</a><a id="n-inf" href="#infinite">Infinite</a><a id="n-tiers" href="#tiers">Tier list</a></nav>
-<div class="tools"><button class="tg" id="sk" type="button" aria-pressed="false" hidden>Perfect theme</button><button class="tg" id="tg" type="button"></button></div>
+<div class="tools"><select id="ts" aria-label="Theme"></select></div>
 </header>
 <main>
 <section id="v-play"><div class="pl">
@@ -144,6 +166,7 @@ h1{font-size:clamp(2.6rem,3.6vw,3.5rem)}
 </section>
 <section id="v-tiers" hidden>
 <h1>Tier list</h1>
+<div class="tabs"><a id="t-daily" href="#tiers">Daily</a><a id="t-inf" href="#infinite-tiers">Infinite</a></div>
 <p class="sub">Your gap is how far your final guess lands from the number, and it sets your tier. You only ever get one. Exact tiers beat the broader gap tiers, so they come first. Each group runs from best to worst.</p>
 <p class="sub" id="tsum"></p><div class="cols"><div><h2>Exact tiers</h2>
 <p class="sub">Land exactly this far from the number.</p>
@@ -159,27 +182,35 @@ h1{font-size:clamp(2.6rem,3.6vw,3.5rem)}
 (function(){
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),fmt=c=>Math.floor(c/100)+"."+pad(c%100);
 // [cents, x = exactly that far off | w = within that distance, label]
-const T=[[0,"x","Perfect 🥹"],[1,"w","... 💀"],[5,"w","Ahh almost 😭"],[7,"x","CR7 ⚽"],[10,"w","Green 🏀✅"],[21,"x","I like this number 🙂"],[25,"w","Dayum 🤯"],[42,"x","Meaning of life 🌌"],[50,"w","Muy bien 🪇"],[67,"x","Aura 6️⃣7️⃣"],[69,"x","You dirty dog 😎"],[87,"x","Swiftie larper 🏈"],[100,"w","Well i’ll be 👵"],[300,"w","As mid as unseasoned grilled chicken 🥱"],[420,"x","Snoop dog 🌿"],[500,"w","Tisk Tisk Tisk 🙂‍↔️"],[911,"x","Feds 🚨"],[1000,"w","Sum hot ahh 😬"],[1217,"x","You’re not Clav lil bro… 🙄"],[8008,"x","Kinda kinky 🤨"],[10000,"w","Son 🥀"]];
+const T=[[0,"x","Perfect 🥹"],[1,"w","... 💀"],[5,"w","Ahh almost 😭"],[7,"x","CR7 ⚽"],[10,"w","Green 🏀✅"],[21,"x","I like this number 🙂"],[25,"w","Dayum 🤯"],[42,"x","Meaning of life 🌌"],[50,"w","Muy bien 🪇"],[67,"x","Aura 6️⃣7️⃣"],[69,"x","You dirty dog 😎"],[87,"x","Swiftie larper 🏈"],[100,"w","Well i’ll be 👵"],[300,"w","As mid as unseasoned grilled chicken 🥱"],[420,"x","Yart puffer 🌿"],[500,"w","Tisk Tisk Tisk 🙂‍↔️"],[911,"x","Feds 🚨"],[1000,"w","Sum hot ahh 😬"],[1217,"x","You’re not Clav lil bro… 🙄"],[8008,"x","Kinda kinky 🤨"],[10000,"w","Son 🥀"]];
 const tierIdx=d=>{const i=T.findIndex(t=>t[1]==="x"&&t[0]===d);return i>=0?i:T.findIndex(t=>t[1]==="w"&&d<=t[0])};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function xmur3(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
 function mulberry32(a){return()=>{let t=a+=1831565813;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 const dayKey=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 const dailyNumber=k=>Math.floor(mulberry32(xmur3("daily-number-v1|"+k)())()*10001);
-let KEY,DN,DS,IN=0,IS=null,RND=0,MODE="daily",N,S,C={};
-const tkey=t=>t[1]+t[0],sync=()=>{S=MODE==="inf"?IS:DS;N=MODE==="inf"?IN:DN},saveC=()=>ls.set("dn:tiers",JSON.stringify(C)),save=()=>{if(MODE==="daily")ls.set("dn:state",JSON.stringify(S))};
-const unlocked=()=>(C.x0||0)>0;
-function applySkin(){
-  const u=unlocked(),on=u&&ls.get("dn:skin")==="1",b=$("sk");
-  if(on)root.dataset.skin="perfect";else delete root.dataset.skin;
-  b.hidden=!u;b.setAttribute("aria-pressed",on?"true":"false");
+let KEY,DN,DS,IN=0,IS=null,RND=0,MODE="daily",VIEW="daily",PV=false,N,S,C={},CI={},TV=ls.get("dn:theme")||"",cfId=0,bnT=0;
+const root=document.documentElement,tkey=t=>t[1]+t[0],sync=()=>{S=MODE==="inf"?IS:DS;N=MODE==="inf"?IN:DN},saveC=()=>ls.set("dn:tiers",JSON.stringify(C)),saveI=()=>ls.set("dn:itiers",JSON.stringify(CI)),save=()=>{if(MODE==="daily")ls.set("dn:state",JSON.stringify(S))};
+// One theme per exact tier (keyed by the tier's distance in cents). C holds daily counts only, so themes unlock from the daily only.
+const THID={0:"perfect",7:"cr7",21:"like",42:"life",67:"aura",69:"dog",87:"swiftie",420:"puffer",911:"feds",1217:"clav",8008:"kinky"};
+const THEMES=T.filter(t=>t[1]==="x").map(t=>({id:THID[t[0]],k:tkey(t),n:t[2]}));
+const unl=th=>PV||(C[th.k]||0)>0,themeOf=k=>THEMES.find(x=>x.k===k);
+
+function applyTheme(){
+  const s=$("ts"),o=(v,l,d)=>`<option value="${v}"${d?" disabled":""}>${l}</option>`;
+  if(!(TV==="light"||TV==="dark"||THEMES.some(t=>t.id===TV&&unl(t))))TV="";
+  s.innerHTML=o("light","Light")+o("dark","Dark")+`<optgroup label="Unlockable themes">`+THEMES.map(t=>unl(t)?o(t.id,t.n):o(t.id,"🔒 "+t.n,1)).join("")+`</optgroup>`;
+  if(TV)root.dataset.theme=TV;else delete root.dataset.theme;
+  s.value=TV||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 }
-let cfId=0,bnT=0;
+function showBanner(h,ms){const b=$("cfmsg");clearTimeout(bnT);b.innerHTML=h;b.classList.remove("out");b.hidden=false;if(ms)bnT=setTimeout(hideBanner,ms)}
+function hideBanner(){const b=$("cfmsg");b.classList.add("out");bnT=setTimeout(()=>{b.hidden=true},350)}
+
 function confetti(isNew){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const bn=$("cfmsg");clearTimeout(bnT);bn.innerHTML="<b>"+T[0][2]+"!</b>"+(isNew?"<span>You have unlocked a new theme</span>":"");bn.classList.remove("out");bn.hidden=false;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return false;
+  showBanner("<b>"+T[0][2]+"!</b>"+(isNew?"<span>You have unlocked a new theme</span>":""),0);
   const cv=$("cf"),g=cv.getContext("2d"),dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight,sc=Math.min(1.4,Math.max(.7,H/800));
-  const cols=root.dataset.skin==="perfect"?["#c490ff","#b57cff","#ffffff","#ff8fc8","#7fd6ff","#ffe27a"]:["#d4af37","#f1d36b","#ffffff","#2f6bff","#ff5d73","#2ecc9a"];
+  const cols=[getComputedStyle(root).getPropertyValue("--tape").trim()||"#d4af37","#ffffff","#2f6bff","#ff5d73","#2ecc9a","#ffd166"];
   cancelAnimationFrame(cfId);
   cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);cv.hidden=false;
   const P=Array.from({length:240},(_,i)=>{const left=i%2===0,a=-Math.PI/2+(left?1:-1)*(.25+Math.random()*.5),v=(11+Math.random()*11)*sc;return{x:left?-8:W+8,y:H,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:6+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:Math.random()*6.28,vw:.08+Math.random()*.15,wt:i<140?0:22}});
@@ -191,16 +222,24 @@ function confetti(isNew){
       p.vx*=Math.pow(.985,k);p.vy=p.vy*Math.pow(.985,k)+.32*k;p.x+=p.vx*k;p.y+=p.vy*k;p.r+=p.vr*k;p.w+=p.vw*k;
       if(p.y<H+20){live++;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,Math.cos(p.w));g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);g.restore()}
     }
-    if(live&&now-t0<7000)cfId=requestAnimationFrame(step);else{g.clearRect(0,0,W,H);cv.hidden=true;bn.classList.add("out");bnT=setTimeout(()=>{bn.hidden=true},350)}
+    if(live&&now-t0<7000)cfId=requestAnimationFrame(step);else{g.clearRect(0,0,W,H);cv.hidden=true;hideBanner()}
   };
   cfId=requestAnimationFrame(step);
+  return true;
 }
+
 function newRound(){IN=Math.floor(Math.random()*10001);IS={g:[],f:null};RND++}
-// Counts a finished daily game once (S.c marks it as counted). Infinite rounds never come through here.
+// Counts a finished daily game once (S.c marks it as counted).
 function settle(){
   if(DS.f===null||DS.c)return;
   const k=tkey(T[tierIdx(Math.abs(DS.f-DN))]);
   C[k]=(C[k]||0)+1;DS.c=1;saveC();ls.set("dn:state",JSON.stringify(DS));
+}
+// Same for infinite rounds, but into their own saved list.
+function settleInf(){
+  if(IS.f===null||IS.c)return;
+  const k=tkey(T[tierIdx(Math.abs(IS.f-IN))]);
+  CI[k]=(CI[k]||0)+1;IS.c=1;saveI();
 }
 function loadDaily(){
   KEY=dayKey();DN=dailyNumber(KEY);
@@ -209,7 +248,8 @@ function loadDaily(){
   settle();
 }
 function init(){
-  try{const c=JSON.parse(ls.get("dn:tiers"));if(c&&typeof c==="object")C=c}catch(e){}
+  const rd=k=>{try{const c=JSON.parse(ls.get(k));return c&&typeof c==="object"?c:{}}catch(e){return{}}};
+  C=rd("dn:tiers");CI=rd("dn:itiers");
   loadDaily();route();
 }
 function bounds(){let lo=0,hi=10000;for(const[g,r]of S.g){if(r==="h")lo=Math.max(lo,g+1);else if(r==="l")hi=Math.min(hi,g-1);else lo=hi=g}return[lo,hi]}
@@ -220,7 +260,7 @@ function render(){
   $("dateLbl").textContent=inf?"Infinite mode, round "+RND:new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
   $("status").textContent=done?(inf?"Round complete":"Finished for today"):fin?"Final guess":"Guess "+(n+1)+" of 5";
   $("ttl").textContent=inf?"Guess the number":"Guess today’s number";
-  $("ps").textContent=inf?"A fresh random number from 0.00 to 100.00 every round, with the same rules: five hints, then one final guess. Infinite rounds don’t count toward your tier totals.":"It’s somewhere from 0.00 to 100.00, and it’s the same for everyone today. Five guesses get a higher or lower hint, then you lock in one final guess.";
+  $("ps").textContent=inf?"A fresh random number from 0.00 to 100.00 every round, with the same rules: five hints, then one final guess. Infinite rounds are tracked in their own tier list and never unlock themes.":"It’s somewhere from 0.00 to 100.00, and it’s the same for everyone today. Five guesses get a higher or lower hint, then you lock in one final guess.";
   const m=$("meter");m.textContent="";
   if(lo>0)m.append(cut(0,lo/100));
   if(hi<10000)m.append(cut(hi/100,100-hi/100));
@@ -236,12 +276,12 @@ function render(){
   $("hint").textContent=fin?"That’s five. Lock in a final guess: any number works, even an eliminated one. Closer is better.":"Pick a number from 0.00 to 100.00. Eliminated numbers can’t be guessed until your final guess.";
   const R=$("result");
   if(done){
-    const d=Math.abs(S.f-N),ex=S.g.findIndex(x=>x[1]==="x"),ti=tierIdx(d),c=C[tkey(T[ti])]||0;
+    const d=Math.abs(S.f-N),ex=S.g.findIndex(x=>x[1]==="x"),ti=tierIdx(d),tk=tkey(T[ti]),th=themeOf(tk),c=(inf?CI:C)[tk]||0;
     const core=(ex>=0?`<p style="margin-bottom:12px">Exact hit on guess ${ex+1}.</p>`:"")+`<div class="stats"><div><span>Your final guess</span><b>${fmt(S.f)}</b></div><div><span>Off by</span><b>${fmt(d)}</b></div></div><div class="tier">${T[ti][2]}</div>`;
     R.hidden=false;
     R.innerHTML=inf
-      ?`<p>The number was</p><div class="big">${fmt(N)}</div>${core}<p>This round isn’t saved to your tier totals.</p>${d===0&&!unlocked()?"<p>Only a Perfect in the daily unlocks the Perfect theme.</p>":""}<div class="acts"><button class="cta" id="nx" type="button">Next round</button><a href="#play">Back to daily</a></div>`
-      :`<p>Today’s number</p><div class="big">${fmt(N)}</div>${core}<p>${c===1?"First time getting this tier!":"You’ve gotten this tier "+c+" times."}</p>${d===0?"<p>You’ve unlocked the Perfect theme. Use the Perfect theme button at the top to turn it on or off.</p>":""}<p>Next daily number in <b id="cd"></b>.</p><div class="next"><p>Want more? Infinite mode has unlimited rounds with random numbers. Those rounds don’t save to your tier totals.</p><a class="cta" href="#infinite">Play infinite mode</a></div><p><a href="#tiers">See your tier totals</a></p>`;
+      ?`<p>The number was</p><div class="big">${fmt(N)}</div>${core}<p>${c===1?"First time getting this tier in infinite mode!":"You’ve gotten this tier "+c+" times in infinite mode."}</p>${th&&!unl(th)?"<p>Only the daily unlocks the "+th.n+" theme.</p>":""}<div class="acts"><button class="cta" id="nx" type="button">Next round</button><a href="#play">Back to daily</a><a href="#infinite-tiers">Infinite tier totals</a></div>`
+      :`<p>Today’s number</p><div class="big">${fmt(N)}</div>${core}<p>${c===1?"First time getting this tier!":"You’ve gotten this tier "+c+" times."}</p>${th?"<p>You’ve unlocked the "+th.n+" theme. Pick it in the theme menu at the top.</p>":""}<p>Next daily number in <b id="cd"></b>.</p><div class="next"><p>Want more? Infinite mode has unlimited rounds with random numbers. They’re tracked in a separate infinite tier list and don’t unlock themes.</p><a class="cta" href="#infinite">Play infinite mode</a></div><p><a href="#tiers">See your tier totals</a></p>`;
   }else R.hidden=true;
   tick();
 }
@@ -259,32 +299,40 @@ function submit(){
     if(c===N){S.g.push([c,"x"]);S.f=c}else S.g.push([c,c<N?"h":"l"]);
   }
   msg.textContent="";$("in").value="";
-  const first=MODE==="daily"&&S.f!==null&&S.f===N&&!unlocked();
+  let th=null,isNew=false;
+  if(S.f!==null){
+    const k=tkey(T[tierIdx(Math.abs(S.f-N))]);
+    th=themeOf(k);isNew=MODE==="daily"&&!!th&&!(C[k]>0);
+    if(MODE==="inf")settleInf();
+  }
   if(MODE==="daily"){settle();save()}
-  if(first)applySkin();
+  if(isNew)applyTheme();
   render();
-  if(S.f!==null&&S.f===N)confetti(first);
-  if(S.f===null)$("in").focus();
-  else $("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  if(S.f===null){$("in").focus();return}
+  $("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  const ran=S.f===N&&confetti(isNew);
+  if(isNew&&!ran)showBanner("<b>New theme unlocked!</b><span>"+th.n+" is now in the theme menu at the top.</span>",4800);
 }
 
 function tiers(){
-  const me=DS.f!==null?tierIdx(Math.abs(DS.f-DN)):-1;
-  const row=i=>{const t=T[i],c=C[tkey(t)]||0;return `<li class="${i===me?"me":""}${c?"":" zero"}"><div><b>${t[2]}</b><small>${i===me?"Your tier today. ":""}${t[1]==="w"?"Within "+fmt(t[0]):t[0]?"Exactly "+fmt(t[0])+" off":"Exact number"}</small></div><span class="cnt" title="Times you’ve gotten this tier">${c?"×"+c:"0"}</span></li>`},part=k=>T.map((t,i)=>i).filter(i=>T[i][1]===k).map(row).join("");
+  const inf=VIEW==="inf",src=inf?CI:C,me=!inf&&DS.f!==null?tierIdx(Math.abs(DS.f-DN)):-1;
+  const row=i=>{const t=T[i],c=src[tkey(t)]||0,th=themeOf(tkey(t));return `<li class="${i===me?"me":""}${c?"":" zero"}"><div><b>${t[2]}</b><small>${i===me?"Your tier today. ":""}${t[1]==="w"?"Within "+fmt(t[0]):t[0]?"Exactly "+fmt(t[0])+" off":"Exact number"}${th&&!inf?(unl(th)?". Theme unlocked.":". Unlocks a theme."):""}</small></div><span class="cnt" title="Times you’ve gotten this tier">${c?"×"+c:"0"}</span></li>`},part=k=>T.map((t,i)=>i).filter(i=>T[i][1]===k).map(row).join("");
   $("tx").innerHTML=part("x");$("tw").innerHTML=part("w");
-  const got=T.filter(t=>C[tkey(t)]).length,games=T.reduce((a,t)=>a+(C[tkey(t)]||0),0);
-  $("tsum").textContent=games?`You’ve finished ${games} daily ${games===1?"game":"games"} and collected ${got} of ${T.length} tiers. Infinite mode doesn’t count toward these.`:"Finish a daily game to start collecting tiers. Infinite mode doesn’t count toward these.";
+  const got=T.filter(t=>src[tkey(t)]).length,games=T.reduce((a,t)=>a+(src[tkey(t)]||0),0),w=inf?"infinite round":"daily game";
+  $("tsum").textContent=games?`You’ve finished ${games} ${w}${games===1?"":"s"} and collected ${got} of ${T.length} tiers.${inf?" Infinite rounds never unlock themes.":" Each exact tier unlocks a color theme."}`:(inf?"Play an infinite round to start this list. It’s tracked separately from the daily list.":"Finish a daily game to start collecting tiers. Each exact tier unlocks a color theme.");
 }
 
 function route(){
-  const h=location.hash,t=h==="#tiers",on=(id,v)=>{const e=$(id);v?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")};
-  applySkin();MODE=h==="#infinite"?"inf":"daily";
+  const h=location.hash,on=(id,v)=>{const e=$(id);v?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")};
+  const wasPV=PV;PV=h==="#preview";if(wasPV&&!PV)TV=ls.get("dn:theme")||"";
+  const t=h==="#tiers"||h==="#infinite-tiers";
+  VIEW=h==="#infinite-tiers"?"inf":"daily";MODE=h==="#infinite"?"inf":"daily";
   if(MODE==="inf"&&!IS)newRound();
-  sync();
+  sync();applyTheme();
   $("v-play").hidden=t;$("v-tiers").hidden=!t;
-  on("n-play",!t&&MODE==="daily");on("n-inf",!t&&MODE==="inf");on("n-tiers",t);
+  on("n-play",!t&&MODE==="daily");on("n-inf",!t&&MODE==="inf");on("n-tiers",t);on("t-daily",t&&VIEW==="daily");on("t-inf",t&&VIEW==="inf");
   if(t)tiers();else render();
-  if(h==="#preview"){root.dataset.skin="perfect";setTimeout(()=>confetti(true),300)}
+  if(PV)setTimeout(()=>confetti(true),300);
   window.scrollTo(0,0);
 }
 
@@ -295,17 +343,13 @@ function tick(){
   c.textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60);
 }
 
-const root=document.documentElement,eff=()=>root.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-const saved=ls.get("dn:theme");if(saved==="light"||saved==="dark")root.dataset.theme=saved;
-const themeBtn=()=>{$("tg").textContent=eff()==="dark"?"Light mode":"Dark mode"};
-$("tg").onclick=()=>{const t=eff()==="dark"?"light":"dark";root.dataset.theme=t;ls.set("dn:theme",t);themeBtn()};
+$("ts").onchange=e=>{TV=e.target.value;if(!PV)ls.set("dn:theme",TV);applyTheme()};
 $("go").onclick=submit;
-$("sk").onclick=()=>{ls.set("dn:skin",root.dataset.skin==="perfect"?"0":"1");applySkin()};
 $("in").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});
 $("result").addEventListener("click",e=>{if(e.target.id==="nx"){newRound();sync();render();window.scrollTo(0,0);if(matchMedia("(pointer: fine)").matches)$("in").focus()}});
 addEventListener("hashchange",route);
 setInterval(tick,1000);
-themeBtn();init();
+init();
 })();
 </script>
 </body>
